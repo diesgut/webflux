@@ -1,0 +1,25 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: ms-webflux-bank-account
+  webflux:
+    base-path: /bank-account-service
+  r2dbc:
+    # Aquí van tus propiedades de conexión: url, username, password, etc.
+    url: r2dbc:mariadb://localhost:3399/bank-account
+    username: root
+    password: rootpassword
+  sql:
+    init:
+      mode: always #  ¡Esta es la ruta y nombre correctos!
+      # También puedes especificar la ubicación de tus scripts aquí
+      schema-locations: classpath:sql/schema.sql
+      # data-locations: classpath:sql/data.sql
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

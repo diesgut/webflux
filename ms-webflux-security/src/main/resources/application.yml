@@ -1,0 +1,32 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: ms-webflux-security
+  webflux:
+    base-path: /security-service
+  r2dbc:
+    url: r2dbc:mariadb://localhost:3399/security
+    username: root
+    password: rootpassword
+  sql:
+    init:
+      mode: always #  ¡Esta es la ruta y nombre correctos!
+      # También puedes especificar la ubicación de tus scripts aquí
+      schema-locations: classpath:sql/schema.sql
+      # data-locations: classpath:sql/data.sql
+
+jwt:
+  # NUNCA escribas el secreto aquí en un proyecto real.
+  # En su lugar, usa una variable de entorno.
+  secret: ${JWT_SECRET_KEY:fallback-secret-para-desarrollo-local}
+
+  # El valor está en milisegundos. Elige una estrategia.
+
+  # --- Estrategia de Expiración Larga (Simple) ---
+  # 1 hora = 3600000
+  # 8 horas = 28800000
+  # --- Estrategia de Expiración Corta (Más Segura) ---
+  # 15 minutos = 900000
+  # expiration: 900000
+  expiration: 3600000

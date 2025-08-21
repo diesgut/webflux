@@ -1,0 +1,38 @@
+meta {
+  name: UPDATE
+  type: http
+  seq: 9
+}
+
+put {
+  url: http://localhost:8080/account-movements/:ID?totalBalance=999
+  body: none
+  auth: inherit
+}
+
+params:query {
+  totalBalance: 999
+}
+
+params:path {
+  ID: 67e090d17097d1672a5b9583
+}
+
+body:json {
+  {
+    "accountMovementId": 123456789,
+    "totalBalance": 1000.50,
+    "availableBalance": 500.25,
+    "accountingBalance": 1500.75,
+    "customer": {
+      "code": "C001",
+      "firstName": "Juan",
+      "lastName": "Pérez",
+      "email": "juan.perez@email.com"
+    },
+    "operationType": {
+      "type": 1,
+      "affectedBalance": 500
+    }
+  }
+}

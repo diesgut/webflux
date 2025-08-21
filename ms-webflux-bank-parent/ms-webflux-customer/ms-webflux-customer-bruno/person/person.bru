@@ -1,0 +1,15 @@
+meta {
+  name: person
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:{{MS-CUSTOMER-PORT}}/customer-service/api/v1/persons/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 16a7634b-1fd5-4504-bdf0-b56ff76d0016
+}

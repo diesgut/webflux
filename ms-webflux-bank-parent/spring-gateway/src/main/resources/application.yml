@@ -1,0 +1,24 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ms-webflux-bank-account
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: ms-webflux-customer
+              uri: lb://ms-webflux-customer
+              predicates:
+                - Path=/customer-service/**
+            - id: ms-webflux-bank-account
+              uri: lb://ms-webflux-bank-account
+              predicates:
+                - Path=/bank-account-service/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

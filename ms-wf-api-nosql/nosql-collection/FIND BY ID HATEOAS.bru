@@ -1,0 +1,19 @@
+meta {
+  name: FIND BY ID HATEOAS
+  type: http
+  seq: 7
+}
+
+get {
+  url: http://localhost:8080/account-movements/hateoas/:ID
+  body: none
+  auth: inherit
+}
+
+params:path {
+  ID: 67e3363a0f93ca7ed0ccdbd7
+}
+
+vars:pre-request {
+  ID: 67e090d17097d1672a5b95831
+}

@@ -1,0 +1,18 @@
+spring:
+    application:
+        name: ms-wf-api-nosql
+    data:
+        mongodb:
+            uri: mongodb://localhost:27017/bank
+    redis:
+        host: localhost
+        port: 6379
+logging:
+    level:
+        com.diesgut: DEBUG
+springdoc:
+    swagger-ui:
+        enabled: true
+        path: /v1/your-application/swagger-ui.html #by default is /swagger-ui.html
+    api-docs:
+        path: /v1/your-application-docs

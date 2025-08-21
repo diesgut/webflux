@@ -1,0 +1,17 @@
+meta {
+  name: CREATE
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/account-movements/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "accountMovementId": 1234567892
+  }
+}

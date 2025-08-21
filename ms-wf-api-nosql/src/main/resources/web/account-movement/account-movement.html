@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue.js Tabla con Filtro</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <style>
+        /* Diseño utilizando Flexbox */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .btn-del {
+            padding: 8px 16px;
+            background-color: #FF79A6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-del:hover {
+            background-color: #c98bb6;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app" class="container">
+    <div class="header">
+        <h1>Movimientos</h1>
+
+        <div class="search-box">
+            <!--
+            <label for="tipoUsuario">Tipo de Usuario:</label>
+            <select id="tipoUsuario">
+                <option value="">Todos</option>
+                <option value="I">INTERNO</option>
+                <option value="E">EXTENO</option>
+            </select>
+            -->
+            <button class="btn" @click="search">Buscar</button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Id Movimiento</th>
+            <th>Cliente</th>
+            <th>Total Balance</th>
+            <th>Balance Disponible</th>
+            <th>Balance Contable</th>
+            <th>Tipo Operación</th>
+            <th>Monto Movimiento</th>
+            <th>Eliminar</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="accountMovement in accountMovements" :key="accountMovement.id">
+            <td>{{ accountMovement.accountMovementId }}</td>
+            <td>{{ accountMovement.customer.firstName + ' ' + accountMovement.customer.lastName}}</td>
+            <td>{{ accountMovement.totalBalance }}</td>
+            <td>{{ accountMovement.availableBalance }}</td>
+            <td>{{ accountMovement.accountingBalance }}</td>
+            <td>{{ accountMovement.operationType.name }}</td>
+            <td>{{ accountMovement.movementAmount }}</td>
+            <td><button class="btn-del" @click="deleteMovement(accountMovement.id)">X</button></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="account-movement.js"></script>
+</body>
+</html>

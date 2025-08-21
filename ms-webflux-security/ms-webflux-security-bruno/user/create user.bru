@@ -1,0 +1,30 @@
+meta {
+  name: create user
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:{{MS-BANK-ACCOUNT-PORT}}/security-service/api/v1/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{TOKEN_SEC_API}}
+}
+
+body:json {
+  {
+    "username": "user2",
+    "password": "admin",
+    "roles": [
+      "ROLE_USER"
+    ]
+  }
+}
+
+script:post-response {
+  bru.setVar("TOKEN_SEC_API", res.body.access_token); //runtime variable
+  bru.setGlobalEnvVar("TOKEN_SEC_API", res.body.access_token); //global variable
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "ms-webflux-spring-gateway-bruno",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,15 @@
+meta {
+  name: DELETE
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://localhost:8080/account-movements/{{ID}}
+  body: json
+  auth: inherit
+}
+
+vars:pre-request {
+  ID: 67e0829c5009657b7de43398
+}
